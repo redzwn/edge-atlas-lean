@@ -1,0 +1,355 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1.05in,bottom=1in,headheight=23pt,headsep=17pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,array,microtype,booktabs,xcolor,tikz,fancyhdr,enumitem}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{ink}{HTML}{162F35}
+\definecolor{verm}{HTML}{BB4021}
+\definecolor{sea}{HTML}{007872}
+\definecolor{ocher}{HTML}{B66D00}
+\definecolor{rulec}{HTML}{C5D2CE}
+\definecolor{shade}{HTML}{F0F6F4}
+\definecolor{slate}{HTML}{466165}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true,
+  pdftitle={One volume, four roots. A Lean study of tetrahedral areas},
+  pdfauthor={Edge Atlas, AI-assisted research draft}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{ink}EDGE\ \textcolor{verm}{/}\ ATLAS}
+\rhead{\sffamily\small\color{slate}TETRAHEDRAL GEOMETRY\quad \textcolor{sea}{\textbullet}\quad RESEARCH NOTE}
+\lfoot{\small\sffamily\color{slate}Local draft\quad / \quad 16 December 2026}
+\rfoot{\small\sffamily\color{slate}Edge Atlas\quad / \quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .55pt\hfill}\vskip 6pt}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{14pt}
+\setlist{nosep,leftmargin=1.4em,itemsep=3pt}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\eyebrow}[1]{{\sffamily\color{verm}\bfseries\small #1}\par}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#2}{pg\thepage}\eyebrow{#1}\vspace{2pt}{\fontsize{25}{28}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\captext}[1]{{\sffamily\small\color{slate}#1\par}}
+\newcommand{\lean}[1]{{\small\ttfamily\color{sea}\detokenize{#1}}}
+\newcommand{\source}[1]{\vfill\noindent\textcolor{rulec}{\rule{\linewidth}{.6pt}}\par\nobreak
+  {\small\sffamily\color{slate}\textbf{Lean}\quad #1\par}}
+\newcommand{\boxnote}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}%
+  \noindent\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\vspace{2pt}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\One}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\level}{U_\ast}
+\newcommand{\vol}{V_{\max}}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{verm}\sffamily\bfseries #1}#2\par}
+\begin{document}
+\color{ink}\raggedbottom
+\pdfbookmark[1]{One volume, four roots}{title}
+\eyebrow{01 \quad / \quad THE QUESTION}
+\vspace{6pt}
+{\fontsize{37}{42}\selectfont One volume, \textcolor{verm}{\itshape four roots}\par}
+{\large\itshape Selecting the maximum volume from four prescribed face areas\par}
+\vspace{4pt}
+
+A tetrahedron has six edge lengths. Knowing just the four face areas generally leaves room to change its volume. The largest possible volume, however, has a precise algebraic description. Blue's equation (3.1) [1] is a quartic in \(U=81V^4\). Section 3.1 of that note asks how to choose between potentially several positive roots.
+
+\boxnote{\textbf{Root selection.} For positive face areas \(W,X,Y,Z\) that occur on a nondegenerate Euclidean tetrahedron, the quartic has four real roots. Exactly one is positive, counted with multiplicity. It is
+\[
+           \color{sea}\level=81\vol^4 .
+\]
+Equality in \(V\le\vol\) holds precisely when every pair of opposite edges has perpendicular directions. The maximizing labelled shape is unique up to congruence.}
+
+The key is to view \(U\) as a height. The relevant graph is a different polynomial divided by \(4t\). At the greatest height, two intersections coalesce. A discriminant converts this contact into Blue's equation.
+
+\begin{center}
+\begin{tikzpicture}[x=1.95cm,y=.285cm,>=Latex,font=\sffamily\small]
+\draw[rulec,very thin] (.36,4.12) -- (6.25,4.12);
+\fill[sea!8] (.36,0) -- plot[domain=.36:6.25,samples=145] (\x,{(\x-.09)*(\x-.36)*(\x-6.25)*(\x-6.76)/(4*\x)}) -- cycle;
+\draw[ink!65,->] (.1,0) -- (6.6,0) node[below] {\(t\)};
+\draw[ink!65,->] (.36,-.45)--(.36,10.45) node[left] {\(U\)};
+\draw[sea,very thick] plot[domain=.36:6.25,samples=145] (\x,{(\x-.09)*(\x-.36)*(\x-6.25)*(\x-6.76)/(4*\x)});
+\draw[verm,thick] (.36,8.24316)--(6.32,8.24316) node[above left] {\(\level\)};
+\draw[slate,dashed] (2.44687,0)--(2.44687,8.24316);
+\fill[verm] (2.44687,8.24316) circle(2.6pt);
+\node[above,verm] at (2.44687,8.58) {one contact};
+\node[right,sea] at (4.72,4.7) {\(F(t)/(4t)\)};
+\node[below] at (.36,0) {\(\beta\)};
+\node[below] at (2.44687,0) {\(t_\ast\)};
+\node[below] at (6.25,0) {\(\gamma\)};
+\end{tikzpicture}
+\end{center}
+\captext{For \((W,X,Y,Z)=(1.4,1.1,1.6,1)\), \(t_\ast\approx2.44687\) and \(\level\approx8.24316\). The profile is shown only on the feasible interval.}
+
+\subhead{A second inverse problem}
+Pages 6--7 examine a different way of supplying extra information. Among four face and three section areas, any six recover the labelled shape. Any five give exactly two labelled shapes at every positive volume below a unique peak.
+
+\vfill
+\captext{AI-assisted research draft with Lean 4 proofs. The root question is documented in [1]. Gerber [2] established the geometric maximum theorem. No priority claim or peer review is implied.}
+\newpage
+
+\heading{02 \quad / \quad THE ALGEBRA}{Two quartics, one discriminant}
+Let \(\sigma_i\) be the elementary symmetric polynomials of degree \(i\) in
+\(W^2,X^2,Y^2,Z^2\), and set \(s=4\sigma_2-\sigma_1^2\). The equation in [1, Thm.\ 6] is \(P(U)=0\), where
+\begin{align*}
+P(U)={}&27U^4+U^3\big[s\sigma_1+8(4\sigma_1\sigma_2-27\sigma_3)\big]\\
+ &-U^2\big[s^2\sigma_2+12s(3\sigma_1\sigma_3-28\sigma_4)
+             -48(9\sigma_3^2-16\sigma_2\sigma_4)\big]\\
+ &+U\big[s^3\sigma_3+40s^2\sigma_1\sigma_4-576s\sigma_3\sigma_4
+                          +1536\sigma_1\sigma_4^2\big]\\
+ &-\sigma_4(s^2-64\sigma_4)^2.
+\end{align*}
+The variable \(U\) has units of area to the sixth power. The coefficient \(40s^2\sigma_1\sigma_4\) follows the displayed PDF. In the linked online answer [1] as retrieved, this term has \(s\) in place of \(s^2\). The unit-face example below distinguishes them.
+
+\subhead{Introduce a section variable}
+Set \(a=(W-X)^2,\ b=(Y-Z)^2,\ c=(W+X)^2,\ d=(Y+Z)^2\). The admissible interval for the section variable is
+\[
+   \beta=\max(a,b)<t<\min(c,d)=\gamma.
+\]
+It is nonempty exactly when each positive area is less than the sum of the others. Define the monic quartics
+\[
+ F(t)=(t-a)(t-b)(t-c)(t-d),\qquad f_U(t)=F(t)-4Ut .
+\]
+For \(f(t)=t^4+B t^3+C t^2+D t+E\), use the classical invariants
+\begin{align*}
+ I&=12E-3BD+C^2,\\
+ J&=72CE+9BCD-27D^2-27B^2E-2C^3.
+\end{align*}
+Substitution for \(f_U\) gives \(I=s^2+192\sigma_4-24\sigma_1U\) and
+\[
+ J=2s^3-1152s\sigma_4-72U\sigma_1s+1728U\sigma_3-432U^2.
+\]
+Expanding yields the bridge used throughout the proof.
+\boxnote{\centering\(\displaystyle J^2-4I^3=6912 P(U),\qquad \disc_t(f_U)=-256 P(U).\)}
+Lean works directly with \(J^2-4I^3\), which is \(-27\) times the ordinary discriminant. It checks the needed repeated-root implications by factoring translated polynomials. A separate exact resultant calculation verifies the ordinary normalization.
+
+\subhead{Test case}
+Four unit areas give \(P(U)=U^3(27U-64)\). Thus \(\level=64/27\). Substituting \(64/27\) into the unsquared online variant gives \(-573440/27\).
+\source{\lean{Blue.discriminant}, \lean{Blue.Monic.collision}, \lean{Examples.unit_faces}.\\
+Independent arithmetic in \lean{scripts/check_quartic.py}.}
+\newpage
+
+\begingroup\setlength{\parskip}{3pt}
+\heading{03 \quad / \quad EXISTENCE AND UNIQUENESS}{Two crossings and a tangency}
+For positive inputs write \(m=\min(a,b,c,d)\), \(M=\max(a,b,c,d)>0\).
+
+\subhead{The outside roots stay simple}
+Fix \(U>0\). Since \(f_U(0)\ge0\) and \(f_U(m)\le0\), there is a root \(\ell\in[0,m]\). Each term of \(F'\) is a product of three nonpositive factors on this interval, so \(f_U'<0\) there. This includes \(m=0\).
+
+Since \(f_U(M)<0\) and \(f_U(t)\) tends to infinity on the right, there is a root \(r>M\). At any such root, counting the four nodes with multiplicity,
+\[
+ f_U'(r)=4U\left(\sum_{\xi=a,b,c,d}\frac{r}{r-\xi}-1\right)>0.
+\]
+These two roots are simple. If \(P(U)=0\), dividing out their two linear factors leaves a real quadratic with a repeated root. Thus
+\[
+ \color{sea} f_U(t)=(t-\ell)(t-r)(t-z)^2,\qquad m<z\le M .
+\]
+Indeed, the slope is strictly negative to the left of \(m\), and the preceding right-hand calculation excludes a repeated root beyond \(M\).
+
+\subhead{Only one level can touch}
+The factorization gives \(f_U\le0\) throughout \([m,M]\). For any larger level \(U'\) and \(t>0\), we have \(f_{U'}(t)=f_U(t)-4(U'-U)t<f_U(t)\). A second collision would require a positive zero in this same interval. This is impossible.
+
+For feasible areas, \(H(t)=F(t)/(4t)\) is positive between \(\beta\) and \(\gamma\) and vanishes at both ends. If \(\beta=0\), both lower nodes vanish and the quotient extends continuously with value zero. At an interior maximum \(z\), the choice \(U=H(z)\) gives \(f_U(z)=f_U'(z)=0\), hence \(P(U)=0\). This proves existence.
+
+\subhead{Outside the feasible range}
+For disjoint intervals \((a,c)\), \((b,d)\), reorder the nodes. Between distinct middle nodes the same maximum gives a root. If the intervals just touch, \(F\le0\) between the extremes, precluding a positive collision. This happens precisely when one area equals the other three combined.
+
+\boxnote{\small\textbf{The boundary experiment.} Take \(W>0\) and \(X=Y=Z=1\). Then
+\[
+ P(U)=\big[27U-W^2(W^2-9)^2\big]\big[U+(W^2-1)^2\big]^3 .
+\]
+A solid exists precisely for \(W<3\). The largest root is zero at \(W=3\) and returns to a positive value \(784/27\) at \(W=4\), where no solid exists.}
+\source{\lean{Blue.positive_root_unique}, \lean{Blue.unique_positive}, \lean{Blue.positive_iff},\\
+\lean{Examples.three_unit_faces}, \lean{Examples.three_unit_range}, \lean{Examples.extraneous}.}
+\newpage
+\endgroup
+\heading{04 \quad / \quad MULTIPLICITY}{Where the other three roots go}
+\subhead{Every root is real}
+Allow \(U\in\CC\). If the discriminant vanishes, there is a repeated root \(z\) of \(f_U\) over \(\CC\). Suppose \(z\) were nonreal. Neither \(z\) nor \(F(z)\) vanishes. The two equations \(F(z)=4Uz\) and \(F'(z)=4U\) give
+\[
+  1=\frac{zF'(z)}{F(z)}=\sum_{\xi=a,b,c,d}\frac{z}{z-\xi},
+  \qquad
+  \operatorname{Im}\frac{z}{z-\xi}
+       =-\frac{\xi\operatorname{Im} z}{|z-\xi|^2}.
+\]
+All four terms on the right have imaginary parts of the same weak sign, and at least one is nonzero. Hence \(z\) is real, and so is \(U=F'(z)/4\).
+
+\subhead{The largest root is simple}
+At a collision, write \(f_U(z+x)=x^2(x^2+B x+C)\). Changing the level by \(v\) subtracts \(4v(x+z)\) from this translated polynomial. Taking the linear coefficient in \(v\) in the normalized discriminant of page 2 gives
+\[
+                P'(U)=-C^3 z(B^2-4C)/16.
+\]
+For \(U>0\), \(z>0\) and \(C=(z-\ell)(z-r)<0\) by page 3. On the flat boundary take \(U=0\) and \(z\) the shared endpoint. Again \(z>0\) and \(C<0\), since the remaining nodes straddle \(z\). Thus \(P'(U)>0\) in both cases. The three remaining roots are nonpositive and strictly smaller, even for infeasible data.
+
+\subhead{A multiple root occurs exactly when two areas agree}
+Suppose all four areas are positive and distinct. The nodes are positive, so \(z\ne0\). If \(C=0\) then \(F''(z)=0\). With the four nodes indexed by \(i\), polynomial expansion gives
+\[
+ \sum_i \xi_i\left(\prod_{j\ne i}(z-\xi_j)\right)^2
+   = z(F'(z))^2-F(z)F'(z)-zF(z)F''(z)=0.
+\]
+Every triple product vanishes. Thus at least two nodes equal \(z\). Since \(a<c,\ b<d\), at most two can do so. Exactly two give \(F''(z)\ne0\), a contradiction.
+
+If instead \(B^2=4C\), then \(f_U\) is a square of a monic quadratic. Denoting its quartic coefficients by \(1,b_0,c_0,d_0,e_0\), coefficient comparison forces
+\[
+ 0=(c_0-b_0^2/4)^2-4e_0
+    =16(W^2-Y^2)(W^2-Z^2)(X^2-Y^2)(X^2-Z^2).
+\]
+This contradicts distinctness. Conversely, by symmetry take \(W=X\). At \(U=-X^2(Y^2-Z^2)^2\) there is a collision at \(z=0\), and the derivative formula yields \(P'(U)=0\).
+\source{\lean{Blue.Spectrum.level_real}, \lean{Blue.full_signature}, \lean{Blue.repeated_iff}.}
+\newpage
+
+\heading{05 \quad / \quad GEOMETRY}{The unique maximizing shape}
+Let \(G\) be the Gram matrix of the three edge vectors based at vertex \(0\) of a tetrahedron labelled \(0,1,2,3\). Write \(W,X,Y,Z\) for the areas opposite those vertices in turn. Put \(D=\adj G\), \(A=\adj D\). The cofactor identities and the formula for Euclidean simplex volume give
+\[
+ D=\begin{pmatrix}x&r&q\\r&y&p\\q&p&z\end{pmatrix},\qquad
+ \det G=36V^2,\quad \det D=1296V^4,\quad G=A/\sqrt{\det D}.
+\]
+The three entries \(x,y,z\) are \(4X^2,4Y^2,4Z^2\), and \(\One^\top D\One=4W^2\). This follows by computing the squared areas of the four triangles using their edge vectors.
+
+\subhead{The measured section}
+Set \(t=(y+z+2p)/4\), four times the squared area of the section parallel to \(01\) and \(23\). Positive definiteness gives \(p^2<yz\), so \(b<t<d\). At \(U=\det D/16=81V^4\), direct expansion gives the crucial square
+\[
+                   \color{sea} f_U(t)=(A_{12}-A_{13})^2/16 .
+\]
+In particular \(F(t)>0\). Since \(b<t<d\), the two other factors of \(F\) have opposite signs as well. Hence \(a<t<c\), proving the strict overlap needed on page 2. At the maximum level \(f_{\level}(t)\le0\) by page 3, so \(81V^4\le\level\).
+
+At equality, \(t\) is the double contact, \(A_{12}=A_{13}\), and \(f_{\level}'(t)=0\). Indeed, after the first equality of entries, direct expansion reduces the derivative to
+\[
+        4 f_U'(t)=4t(A_{23}-A_{13}).
+\]
+Equality of all off-diagonal entries of \(A\), equivalently of \(G\), says exactly that opposite edges have perpendicular directions. Conversely those three equalities force a collision at \(81V^4\), which is positive and therefore equals \(\level\).
+
+\subhead{Construct the maximizer}
+For any feasible positive areas use the maximizing contact \(t_\ast\) from page 3. Keep the diagonal of \(D\) prescribed above and set
+\[
+ p=2(t_\ast-Y^2-Z^2),\quad m=\frac{W^2-X^2-t_\ast}{2t_\ast},
+ \quad q=(p+z)m,\quad r=(p+y)m .
+\]
+Then \(\One^\top D\One=4W^2\) and \(A_{12}=A_{13}\). The square identity gives \(\det D=16\level>0\). Also \(y>0\) and \(yz-p^2>0\) by \(b<t_\ast<d\), so \(D\) is positive definite. Cholesky factorization realizes \(G=\adj D/\sqrt{\det D}\) with the required areas and the claimed volume.
+
+The contact is unique. Two distinct double roots would make \(f_{\level}\) a square, yet \(f_{\level}(c)<0\). Thus \(p\) is fixed. The sum of the entries fixes \(q+r\), and \(A_{12}=A_{13}\) gives \(4t_\ast q=(p+z)(q+r)\). This forces \(D\), hence every edge.
+\source{\lean{Blue.sharp_bound}, \lean{Blue.realize_orthogonal}, \lean{Blue.maximum_volume},\\
+\lean{Blue.orthogonal_rigidity}, \lean{Blue.unique_maximum}.}
+\newpage
+
+\heading{06 \quad / \quad A SECOND INVERSE PROBLEM}{Seven measurements, one relation}
+For the opposite pairs \(01/23,\ 02/13,\ 03/12\) let \(L,M,N\) be the areas of the parallelograms through the midpoints of the four other edges. For example, the sides of the first have direction vectors equal, up to sign, to half the vectors along \(01\) and \(23\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,scale=.87,font=\small]
+\foreach \x/\i/\j/\k/\l/\name/\col in {0/0/1/2/3/L/verm,5/0/2/1/3/M/sea,10/0/3/1/2/N/ocher}{
+\begin{scope}[xshift=\x cm]
+\coordinate (p0) at (1.77,3.04);
+\coordinate (p1) at (0,0);
+\coordinate (p2) at (2.68,1.20);
+\coordinate (p3) at (4.38,.46);
+\draw[ink,thin] (p0)--(p1)--(p3)--cycle;
+\draw[slate,thin,dashed] (p0)--(p2)--(p1) (p2)--(p3);
+\draw[\col,line width=1.1pt,fill=\col!28,fill opacity=.9]
+ ($(p\i)!.5!(p\k)$)--($(p\j)!.5!(p\k)$)--($(p\j)!.5!(p\l)$)--($(p\i)!.5!(p\l)$)--cycle;
+\foreach \a/\b in {\i/\k,\j/\k,\j/\l,\i/\l}
+ \filldraw[draw=\col,fill=white] ($(p\a)!.5!(p\b)$) circle(1.7pt);
+\foreach \a/\where in {0/above,1/left,2/right,3/right}
+ \fill (p\a) circle(1.8pt) node[\where] {\(\a\)};
+\node[below,\col] at (2.18,-.21) {\large\(\name\)};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\captext{Each diagram shows the same labelled solid. A cut is specified by the pair of opposite edges to which it is parallel. The pictures are projections, with depth indicated by dashed edges.}
+
+In the notation of page 5 the three section areas satisfy
+\[
+ 16L^2=y+z+2p,\qquad 16M^2=x+z+2q,\qquad 16N^2=x+y+2r.
+\]
+Add the three equations and compare the diagonal of \(D\) with the sum of all its entries. The result is Yetter's identity [3,4].
+\[
+             \color{sea} W^2+X^2+Y^2+Z^2=4(L^2+M^2+N^2).
+\]
+Consequently any six areas determine the seventh. From the seven areas recover the three diagonal entries of \(D\), then \(p,q,r\) from the display above. The matrix determines \(G\) and thus every labelled distance. This is the area reconstruction principle studied in [3,5].
+
+\subhead{Leave two places empty}
+Our signed measurement vector is
+\[
+  m=(4W^2,4X^2,4Y^2,4Z^2,-16L^2,-16M^2,-16N^2).
+\]
+It sums to zero. The recovery rule for \(D\) is linear in \(m\). If the readings at positions \(i,j\) are omitted, all completions of the signed readings lie on the line \(m+\lambda(e_i-e_j)\), starting at any genuine solution. The matrices are therefore \(D+\lambda B_{ij}\), where \(B_{ij}\) is the image of \(e_i-e_j\) under this linear recovery.
+
+\boxnote{\textbf{Five-area theorem.} Fix any five jointly realizable readings. At the greatest possible volume there is exactly one labelled congruence class. At every smaller positive volume there are exactly two. Reflections are allowed.}
+\source{\lean{yetter}, \lean{six_areas}, \lean{areas_iff}, \lean{Five.five_areas}.}
+\newpage
+\heading{07 \quad / \quad COUNTING SOLUTIONS}{Why the fourth power is quadratic}
+Write \(B=B_{ij}\) for the matrix direction on page 6. The determinant expansion is
+\[
+ \det(D+\lambda B)=\det D+\lambda\tr((\adj D)B)
+       +\lambda^2\tr(D\adj B)+\lambda^3\det B .
+\]
+For each omitted pair \(\det B=0\) and \(\adj B=-ww^\top/4\) for a nonzero vector \(w\).
+Here are all 21 certificates. Rows give the first omitted index and columns the second, using indices \(0,\ldots,6\) in the order of the signed readings. Each entry is \(w^\top\). They can be checked directly from the three equations on page 6.
+
+\begin{center}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}c c c c c c c@{}}
+\toprule
+\(i\backslash j\) &1&2&3&4&5&6\\\midrule
+0 & \(0,-1,1\) & \(-1,0,1\) & \(-1,1,0\) & \(1,0,0\) & \(0,1,0\) & \(0,0,1\) \\
+1 & & \(1,1,2\) & \(1,2,1\) & \(1,1,1\) & \(0,0,1\) & \(0,1,0\) \\
+2 & & & \(2,1,1\) & \(0,0,1\) & \(1,1,1\) & \(1,0,0\) \\
+3 & & & & \(0,1,0\) & \(1,0,0\) & \(1,1,1\) \\
+4 & & & & & \(1,1,0\) & \(1,0,1\) \\
+5 & & & & & & \(0,1,1\) \\\bottomrule
+\end{tabular}
+\end{center}
+
+Since \(D\) is positive definite, the quadratic coefficient is \(-w^\top Dw/4<0\). Completing the square gives
+\[
+                 \color{sea}1296V^4=K-k(\lambda-h)^2,\qquad k>0.
+\]
+Every point on the positive part is realized. Indeed, the positivity set of this quadratic is an interval containing zero. Along the segment from zero to any point of that interval, the matrix cannot lose positive definiteness without first becoming singular. Its determinant stays positive. The formal proof uses continuity of a minimum of principal minors. Cholesky reconstruction gives a simplex at every such point. Distinct parameters change a signed reading and therefore give distinct labelled classes. The count follows by intersecting the parabola with horizontal lines.
+
+\subhead{An exact example that survives relabelling}
+Omit positions 0 and 4 and use \(D=\left(\begin{smallmatrix}2&0&0\\0&3&p\\0&p&4\end{smallmatrix}\right)\). The determinant is \(24-2p^2\). At \(p=1,-1\), the common volume is \(\sqrt[4]{22}/6\). The squared edge lengths multiplied by \(\sqrt{22}\), in the order \(01,23,02,12,13,03\), are
+\[
+ (11,\textcolor{verm}{18},8,19,17,6)\qquad\text{and}\qquad
+ (11,\textcolor{sea}{10},8,19,17,6).
+\]
+The length corresponding to 18 is absent from the second solid. The two shapes remain different under every permutation of the vertices. This example changes a section area, whereas Havel's twinning involution [5, Part IV, Prop.\ 8] preserves all three.
+\source{\lean{Five.parabola}, \lean{Five.realize_pos}, \lean{Five.five_areas}, \lean{Examples.twins}.}
+\newpage
+
+\heading{08 \quad / \quad READER'S GUIDE}{What the formal proofs cover}
+The five studies share a Lean library based on Mathlib's \lean{Affine.Simplex} and its Euclidean volume. Realizations take place in \(\RR^3\). A labelled congruence preserves the six pairwise distances, allowing reflections. All tetrahedra in the geometric claims are nondegenerate.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.245\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}
+\toprule
+\textbf{Study} & \textbf{Representative declarations in namespace \lean{Atlas}}\\\midrule
+Seven areas & \lean{yetter}, \lean{six_areas}, \lean{areas_iff}\\
+Paired faces & \lean{klain}, \lean{klain_iff}, \lean{klain_volume}\\
+Two shapes & \lean{Five.five_areas}, \lean{Examples.twins}\\
+Regge symmetry & \lean{regge_with_angles}, \lean{Edges.turn_twice}\\
+The quartic & \lean{Blue.maximum_volume}, \lean{Blue.full_signature}, \lean{Blue.repeated_iff}, \lean{Blue.positive_iff}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Klain's theorem [6] needs two pairs of equal face areas. It forces the triangles in each pair to be congruent. For Regge symmetry [7], the proofs cover Euclidean existence, volume and the angles at the two fixed edges. The moving-edge angle law and non-Euclidean statements are outside the scope of this project.
+
+\subhead{Reproduction and limitations}
+Run \lean{scripts/verify.sh} in the supplied project. The saved verification includes an axiom audit, statement comparisons, module replays, an independent type check of 37 selected results with their dependencies, and negative controls. The formal proofs use exact reals. The website and its numerical checks are illustrations. A correct proof of a formal statement still requires human review of its interpretation and attribution.
+
+\subhead{References}
+{\small
+\refitem{[1]}{Blue, the Hedronometer. \href{https://daylateanddollarshort.com/mathdocs/Heron-like-Results-for-Tetrahedral-Volume.pdf}{\emph{Heron-like Hedronometric Results for Tetrahedral Volume}}, Thm.\ 6 and \S3.1. See also the \href{https://math.stackexchange.com/a/2636694}{related Mathematics Stack Exchange answer}.}
+\refitem{[2]}{L. Gerber. \href{https://doi.org/10.2140/pjm.1975.56.97}{The orthocentric simplex as an extreme simplex}. \emph{Pacific J. Math.} 56 (1975), Thms.\ 6.4 and 7.1.}
+\refitem{[3]}{L. Crane and D. N. Yetter. \href{https://arxiv.org/abs/1906.12224}{Tetrahedral geometry from areas}. \href{https://doi.org/10.1080/00029890.2020.1793636}{\emph{Amer. Math. Monthly}}.}
+\refitem{[4]}{D. N. Yetter. \href{https://arxiv.org/abs/math/9809007}{The area of the medial parallelogram of a tetrahedron}.}
+\refitem{[5]}{T. F. Havel. \href{https://arxiv.org/abs/2204.08089v12}{An extension of Heron's formula to tetrahedra, and the projective nature of its zeros}. Parts I and IV. See Part I, Thm.\ 11 for McConnell's area result.}
+\refitem{[6]}{D. A. Klain. \href{https://arxiv.org/abs/2112.14918}{Tetrahedra with congruent face pairs}. Thms.\ 2.1 and 3.1.}
+\refitem{[7]}{A. Akopyan and I. Izmestiev. \href{https://arxiv.org/abs/1903.04929}{The Regge symmetry, confocal conics, and the Schl\"afli formula}. Thm.\ 1.1, Euclidean case, parts 1 and 3.}
+}
+\vfill
+\captext{Search details, close matches and uncertainty about prior work are in \lean{docs/SEARCH.md}.}
+\end{document}

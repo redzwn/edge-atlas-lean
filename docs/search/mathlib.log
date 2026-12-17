@@ -1,0 +1,16 @@
+Mathlib 7bcc5e95ffc0d80d94adc6f17715f224d59d209b
+Klain|Crelle|Yetter|bimedian|medial parallelogram|equifacial|disphenoid|reversible tetra|regge|tetrahedr|pseudoface
+Mathlib/Analysis/Convex/StoneSeparation.lean:31:/-- In a tetrahedron with vertices `x`, `y`, `p`, `q`, any segment `[u, v]` joining the opposite
+Mathlib/Geometry/Euclidean/SignedDist.lean:297:trilinear coordinates; in a tetrahedron, they are quadriplanar coordinates. -/
+Heron.?quartic|hedronomet|Gerber|orthocentric (tetra|simplex)|congruent face pairs|tetrahedal|1906[.]12224|2112[.]14918|1903[.]04929|2204[.]08089
+No matches
+Positive controls
+Mathlib/Geometry/Euclidean/Volume/Triangle.lean
+Mathlib b876785bd4745d27de3a29d558ca1ef296100e5e
+Klain|Crelle|Yetter|bimedian|medial parallelogram|equifacial|disphenoid|reversible tetra|regge|tetrahedr|pseudoface
+Mathlib/Analysis/Convex/StoneSeparation.lean:33:/-- In a tetrahedron with vertices `x`, `y`, `p`, `q`, any segment `[u, v]` joining the opposite
+Mathlib/Geometry/Euclidean/SignedDist.lean:299:trilinear coordinates; in a tetrahedron, they are quadriplanar coordinates. -/
+Heron.?quartic|hedronomet|Gerber|orthocentric (tetra|simplex)|congruent face pairs|tetrahedal|1906[.]12224|2112[.]14918|1903[.]04929|2204[.]08089
+No matches
+Positive controls
+Mathlib/Geometry/Euclidean/Volume/Triangle.lean

@@ -1,0 +1,5 @@
+SymPy 1.14.0
+The Lean coefficient expression and four elementary symmetric inputs match PDF (3.1).
+Resultant equals −256 P identically (434 terms in w,x,y,z,U).
+Unit-face check at U = 64/27. PDF residual 0. Unsquared post variant -573440/27.
+Exact root isolation passed for 289 feasible, 16 boundary and 25 infeasible integer quadruples.

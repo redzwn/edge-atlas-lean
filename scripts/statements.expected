@@ -1,0 +1,268 @@
+@Atlas.det_gram : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3),
+  (Atlas.gram s).det = 36 * s.volume ^ 2
+Atlas.realizable_iff : ∀ (e : Atlas.Edges), (∃ t, Atlas.edges t = e) ↔ e.Positive ∧ e.form.Good
+@Atlas.klain : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3),
+  (s.faceOpposite 0).volume = (s.faceOpposite 1).volume →
+    (s.faceOpposite 2).volume = (s.faceOpposite 3).volume →
+      Congruent ![s.points 1, s.points 2, s.points 3] ![s.points 0, s.points 3, s.points 2] ∧
+        Congruent ![s.points 0, s.points 1, s.points 3] ![s.points 1, s.points 0, s.points 2]
+@Atlas.klain_iff : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3),
+  Atlas.face s 0 = Atlas.face s 1 ∧ Atlas.face s 2 = Atlas.face s 3 ↔
+    (Atlas.edges s).a = (Atlas.edges s).c ∧ (Atlas.edges s).b = (Atlas.edges s).d
+@Atlas.klain_defects : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3),
+  have d := (Atlas.gram s).adj;
+  have e := Atlas.edges s;
+  have u := 4 * (Atlas.face s 0 ^ 2 - Atlas.face s 1 ^ 2);
+  have v := 4 * (Atlas.face s 3 ^ 2 - Atlas.face s 2 ^ 2);
+  36 * s.volume ^ 2 * (e.a ^ 2 - e.c ^ 2) = d.defect u v ∧
+    36 * s.volume ^ 2 * (e.d ^ 2 - e.b ^ 2) = d.swapLast.defect u (-v)
+@Atlas.klain_volume : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3),
+  Atlas.face s 0 = Atlas.face s 1 →
+    Atlas.face s 2 = Atlas.face s 3 →
+      have e := Atlas.edges s;
+      72 * s.volume ^ 2 = (e.x ^ 2 * e.y ^ 2 - (e.a ^ 2 - e.b ^ 2) ^ 2) * (e.a ^ 2 + e.b ^ 2 - (e.x ^ 2 + e.y ^ 2) / 2)
+@Atlas.medial_parallel : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (a b c d : P),
+  midpoint ℝ b d -ᵥ midpoint ℝ a d = midpoint ℝ b c -ᵥ midpoint ℝ a c
+@Atlas.medial_edges : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (a b c d : P),
+  64 * Atlas.medial a b c d ^ 2 =
+    4 * dist a b ^ 2 * dist c d ^ 2 - (dist a d ^ 2 + dist b c ^ 2 - dist a c ^ 2 - dist b d ^ 2) ^ 2
+@Atlas.yetter : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3),
+  Atlas.face s 0 ^ 2 + Atlas.face s 1 ^ 2 + Atlas.face s 2 ^ 2 + Atlas.face s 3 ^ 2 =
+    4 * (Atlas.cutX s ^ 2 + Atlas.cutY s ^ 2 + Atlas.cutZ s ^ 2)
+@Atlas.six_areas : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] {W : Type u_3} {Q : Type u_4} [inst_4 : NormedAddCommGroup W]
+  [inst_5 : InnerProductSpace ℝ W] [inst_6 : MetricSpace Q] [inst_7 : NormedAddTorsor W Q] (s : Affine.Simplex ℝ P 3)
+  (t : Affine.Simplex ℝ Q 3) (k : Fin 7),
+  (∀ (i : Fin 7), i ≠ k → Atlas.areas s i = Atlas.areas t i) → Congruent s.points t.points
+Atlas.areas_iff : ∀ (a : Atlas.Readings),
+  (∃ t, Atlas.areas t = a) ↔ (∀ (i : Fin 7), 0 ≤ a i) ∧ ∑ i, Atlas.signed a i = 0 ∧ (Atlas.decode (Atlas.signed a)).Good
+Atlas.Five.parabola : ∀ (s : Atlas.Solid) {i j : Fin 7},
+  i < j →
+    ∀ (r : ℝ),
+      ((Atlas.gram s).adj.step (Atlas.Five.direction i j) r).det =
+        (Atlas.gram s).adj.det + Atlas.Five.bend s i j * Atlas.Five.center s i j ^ 2 -
+          Atlas.Five.bend s i j * (r - Atlas.Five.center s i j) ^ 2
+Atlas.Five.five_areas : ∀ (s : Atlas.Solid) (i j : Fin 7),
+  i < j →
+    ∃ peak,
+      Atlas.Five.Fits s i j peak ∧
+        (∀ (t : Atlas.Solid), Atlas.Five.Fits s i j t → Affine.Simplex.volume t ≤ Affine.Simplex.volume peak) ∧
+          (∀ (t : Atlas.Solid),
+              Atlas.Five.Fits s i j t →
+                Affine.Simplex.volume t = Affine.Simplex.volume peak → Congruent t.points peak.points) ∧
+            ∀ (v : ℝ), 0 < v → v < Affine.Simplex.volume peak → Atlas.Five.ExactlyTwo s i j v
+@Atlas.regge_with_angles : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3),
+  ∃ t,
+    Atlas.edges t = (Atlas.edges s).turn ∧
+      Affine.Simplex.volume t = s.volume ∧ Atlas.hingeX t = Atlas.hingeX s ∧ Atlas.hingeY t = Atlas.hingeY s
+@Atlas.regge_fixed : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3) (t : Atlas.Solid),
+  Atlas.edges t = (Atlas.edges s).turn →
+    (Congruent t.points s.points ↔
+      (Atlas.edges s).a = (Atlas.edges s).b ∧
+        (Atlas.edges s).b = (Atlas.edges s).c ∧ (Atlas.edges s).c = (Atlas.edges s).d)
+Atlas.Edges.turn_twice : ∀ (e : Atlas.Edges), e.turn.turn = e
+Atlas.Blue.discriminant : ∀ (W X Y Z U : ℝ),
+  (Atlas.Blue.sectionPoly (W ^ 2) (X ^ 2) (Y ^ 2) (Z ^ 2) U).disc = 6912 * Atlas.Blue.heronQuartic W X Y Z U
+@Atlas.Blue.positive_root_unique : ∀ {W X Y Z U V : ℝ},
+  0 < W + X → 0 < U → 0 < V → Atlas.Blue.heronQuartic W X Y Z U = 0 → Atlas.Blue.heronQuartic W X Y Z V = 0 → U = V
+@Atlas.Blue.unique_positive : ∀ {W X Y Z : ℝ},
+  0 < W + X →
+    max ((W - X) ^ 2) ((Y - Z) ^ 2) < min ((W + X) ^ 2) ((Y + Z) ^ 2) →
+      ∃! U, 0 < U ∧ Atlas.Blue.heronQuartic W X Y Z U = 0
+@Atlas.Blue.root_signature : ∀ {W X Y Z : ℝ},
+  0 < W + X →
+    max ((W - X) ^ 2) ((Y - Z) ^ 2) < min ((W + X) ^ 2) ((Y + Z) ^ 2) →
+      ∃ U P Q R,
+        0 < U ∧
+          P ≤ 0 ∧
+            Q ≤ 0 ∧ R ≤ 0 ∧ ∀ (t : ℝ), Atlas.Blue.heronQuartic W X Y Z t = 27 * (t - U) * (t - P) * (t - Q) * (t - R)
+@Atlas.Blue.positive_iff : ∀ {W X Y Z : ℝ},
+  0 < W →
+    0 < X →
+      0 < Y →
+        0 < Z →
+          ((∃ U, 0 < U ∧ Atlas.Blue.heronQuartic W X Y Z U = 0) ↔
+            W ≠ X + Y + Z ∧ X ≠ W + Y + Z ∧ Y ≠ W + X + Z ∧ Z ≠ W + X + Y)
+@Atlas.Blue.full_signature : ∀ {W X Y Z : ℝ},
+  0 < W →
+    0 < X →
+      0 < Y →
+        0 < Z →
+          ∃ U P Q R,
+            0 ≤ U ∧
+              (0 < U ↔ W ≠ X + Y + Z ∧ X ≠ W + Y + Z ∧ Y ≠ W + X + Z ∧ Z ≠ W + X + Y) ∧
+                P ≤ 0 ∧
+                  Q ≤ 0 ∧
+                    R ≤ 0 ∧
+                      P < U ∧
+                        Q < U ∧
+                          R < U ∧
+                            ∀ (t : ℝ), Atlas.Blue.heronQuartic W X Y Z t = 27 * (t - U) * (t - P) * (t - Q) * (t - R)
+@Atlas.Blue.repeated_iff : ∀ {W X Y Z : ℝ},
+  0 < W →
+    0 < X →
+      0 < Y →
+        0 < Z →
+          ((∃ U, Atlas.Blue.heronQuartic W X Y Z U = 0 ∧ deriv (Atlas.Blue.heronQuartic W X Y Z) U = 0) ↔
+            W = X ∨ Y = Z ∨ W = Y ∨ W = Z ∨ X = Y ∨ X = Z)
+@Atlas.Blue.simple_of_distinct : ∀ {W X Y Z U : ℝ},
+  0 < W →
+    0 < X →
+      0 < Y →
+        0 < Z →
+          W ≠ X →
+            Y ≠ Z →
+              W ≠ Y →
+                W ≠ Z →
+                  X ≠ Y → X ≠ Z → Atlas.Blue.heronQuartic W X Y Z U = 0 → deriv (Atlas.Blue.heronQuartic W X Y Z) U ≠ 0
+@Atlas.Blue.volume_iff : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3),
+  Atlas.Blue.OrthogonalPairs s →
+    ∀ (U : ℝ),
+      0 < U ∧ Atlas.Blue.heronQuartic (Atlas.face s 0) (Atlas.face s 1) (Atlas.face s 2) (Atlas.face s 3) U = 0 ↔
+        U = 81 * s.volume ^ 4
+@Atlas.Blue.sharp_bound : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (s : Affine.Simplex ℝ P 3) {U : ℝ},
+  0 < U →
+    Atlas.Blue.heronQuartic (Atlas.face s 0) (Atlas.face s 1) (Atlas.face s 2) (Atlas.face s 3) U = 0 →
+      81 * s.volume ^ 4 ≤ U ∧ (81 * s.volume ^ 4 = U ↔ Atlas.Blue.OrthogonalPairs s)
+@Atlas.Blue.realize_orthogonal : ∀ {W X Y Z : ℝ},
+  0 < W →
+    0 < X →
+      0 < Y →
+        0 < Z →
+          max ((W - X) ^ 2) ((Y - Z) ^ 2) < min ((W + X) ^ 2) ((Y + Z) ^ 2) →
+            ∃ s,
+              Atlas.face s 0 = W ∧
+                Atlas.face s 1 = X ∧ Atlas.face s 2 = Y ∧ Atlas.face s 3 = Z ∧ Atlas.Blue.OrthogonalPairs s
+Atlas.Blue.maximum_volume : ∀ (s : Atlas.Solid),
+  ∃ p,
+    (∀ (i : Fin 4), Atlas.face p i = Atlas.face s i) ∧
+      Atlas.Blue.OrthogonalPairs p ∧
+        (∀ (U : ℝ),
+            0 < U ∧ Atlas.Blue.heronQuartic (Atlas.face s 0) (Atlas.face s 1) (Atlas.face s 2) (Atlas.face s 3) U = 0 ↔
+              U = 81 * Affine.Simplex.volume p ^ 4) ∧
+          ∀ (t : Atlas.Solid),
+            (∀ (i : Fin 4), Atlas.face t i = Atlas.face s i) →
+              Affine.Simplex.volume t ≤ Affine.Simplex.volume p ∧
+                (Affine.Simplex.volume t = Affine.Simplex.volume p ↔ Atlas.Blue.OrthogonalPairs t)
+@Atlas.Blue.orthogonal_rigidity : ∀ {V : Type u_1} {P : Type u_2} {W : Type u_3} {Q : Type u_4}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P]
+  [inst_4 : NormedAddCommGroup W] [inst_5 : InnerProductSpace ℝ W] [inst_6 : MetricSpace Q]
+  [inst_7 : NormedAddTorsor W Q] (s : Affine.Simplex ℝ P 3) (t : Affine.Simplex ℝ Q 3),
+  Atlas.Blue.OrthogonalPairs s →
+    Atlas.Blue.OrthogonalPairs t → (∀ (i : Fin 4), Atlas.face s i = Atlas.face t i) → Congruent s.points t.points
+Atlas.Blue.unique_maximum : ∀ (s : Atlas.Solid),
+  ∃ p,
+    (∀ (i : Fin 4), Atlas.face p i = Atlas.face s i) ∧
+      Atlas.Blue.OrthogonalPairs p ∧
+        ∀ (t : Atlas.Solid),
+          (∀ (i : Fin 4), Atlas.face t i = Atlas.face s i) →
+            Affine.Simplex.volume t ≤ Affine.Simplex.volume p ∧
+              (Affine.Simplex.volume t = Affine.Simplex.volume p → Congruent t.points p.points)
+Atlas.Examples.paired : ∃ s,
+  Atlas.edges s = { x := 4, y := 6, a := 5, b := 4, c := 5, d := 4 } ∧
+    Atlas.face s 0 = Atlas.face s 1 ∧ Atlas.face s 2 = Atlas.face s 3 ∧ Atlas.face s 0 ≠ Atlas.face s 2
+Atlas.Examples.half_integral : ∃ s t,
+  Atlas.edges s = { x := 6, y := 7, a := 4, b := 5, c := 6, d := 8 } ∧
+    Atlas.edges t = { x := 6, y := 7, a := 15 / 2, b := 13 / 2, c := 11 / 2, d := 7 / 2 } ∧
+      Affine.Simplex.volume s = Affine.Simplex.volume t ∧
+        Atlas.hingeX s = Atlas.hingeX t ∧ Atlas.hingeY s = Atlas.hingeY t
+Atlas.Examples.unit_faces : ∀ (U : ℝ), 0 < U ∧ Atlas.Blue.heronQuartic 1 1 1 1 U = 0 ↔ U = 64 / 27
+Atlas.Examples.twins : ∃ s t,
+  Atlas.Five.Fits s 0 4 t ∧
+    Affine.Simplex.volume s = Affine.Simplex.volume t ∧
+      1296 * Affine.Simplex.volume s ^ 4 = 22 ∧ ∀ (σ : Equiv.Perm (Fin 4)), ¬Congruent s.points (t.points ∘ ⇑σ)
+Atlas.Examples.three_unit_faces : ∀ (W U : ℝ),
+  Atlas.Blue.heronQuartic W 1 1 1 U = (27 * U - W ^ 2 * (W ^ 2 - 9) ^ 2) * (U + (W ^ 2 - 1) ^ 2) ^ 3
+@Atlas.Examples.three_unit_range : ∀ {W : ℝ},
+  0 < W → ((∃ s, Atlas.face s 0 = W ∧ Atlas.face s 1 = 1 ∧ Atlas.face s 2 = 1 ∧ Atlas.face s 3 = 1) ↔ W < 3)
+Atlas.Examples.extraneous : (0 < 784 / 27 ∧ Atlas.Blue.heronQuartic 4 1 1 1 (784 / 27) = 0) ∧
+  ¬∃ s, Atlas.face s 0 = 4 ∧ Atlas.face s 1 = 1 ∧ Atlas.face s 2 = 1 ∧ Atlas.face s 3 = 1
+def Atlas.edges.{u_1, u_2} : {V : Type u_1} →
+  {P : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℝ V] →
+        [inst_2 : MetricSpace P] → [inst_3 : NormedAddTorsor V P] → Affine.Simplex ℝ P 3 → Atlas.Edges :=
+fun {V} {P} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] s =>
+  { x := dist (s.points 0) (s.points 1), y := dist (s.points 2) (s.points 3), a := dist (s.points 0) (s.points 2),
+    b := dist (s.points 1) (s.points 2), c := dist (s.points 1) (s.points 3), d := dist (s.points 0) (s.points 3) }
+def Atlas.face.{u_1, u_2} : {V : Type u_1} →
+  {P : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℝ V] →
+        [inst_2 : MetricSpace P] → [inst_3 : NormedAddTorsor V P] → Affine.Simplex ℝ P 3 → Fin 4 → ℝ :=
+fun {V} {P} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] s i =>
+  (s.faceOpposite i).volume
+def Atlas.medial.{u_1, u_2} : {V : Type u_1} →
+  {P : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [InnerProductSpace ℝ V] → [inst_2 : MetricSpace P] → [NormedAddTorsor V P] → P → P → P → P → ℝ :=
+fun {V} {P} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] a b c d =>
+  Atlas.wedgeArea (midpoint ℝ b c -ᵥ midpoint ℝ a c) (midpoint ℝ a d -ᵥ midpoint ℝ a c)
+def Atlas.wedgeArea.{u_1} : {V : Type u_1} → [inst : NormedAddCommGroup V] → [InnerProductSpace ℝ V] → V → V → ℝ :=
+fun {V} [NormedAddCommGroup V] [InnerProductSpace ℝ V] u v => √(‖u‖ ^ 2 * ‖v‖ ^ 2 - inner ℝ u v ^ 2)
+def Atlas.areas.{u_1, u_2} : {V : Type u_1} →
+  {P : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℝ V] →
+        [inst_2 : MetricSpace P] → [inst_3 : NormedAddTorsor V P] → Affine.Simplex ℝ P 3 → Atlas.Readings :=
+fun {V} {P} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] s =>
+  ![Atlas.face s 0, Atlas.face s 1, Atlas.face s 2, Atlas.face s 3, Atlas.cutX s, Atlas.cutY s, Atlas.cutZ s]
+def Atlas.signed : Atlas.Readings → Atlas.Readings :=
+fun a i => (if ↑i < 4 then 4 else -16) * a i ^ 2
+def Atlas.Five.Fits : Atlas.Solid → Fin 7 → Fin 7 → Atlas.Solid → Prop :=
+fun s i j t => ∀ (k : Fin 7), k ≠ i → k ≠ j → Atlas.areas t k = Atlas.areas s k
+def Atlas.Five.ExactlyTwo : Atlas.Solid → Fin 7 → Fin 7 → ℝ → Prop :=
+fun s i j v =>
+  ∃ t u,
+    Atlas.Five.Fits s i j t ∧
+      Atlas.Five.Fits s i j u ∧
+        Affine.Simplex.volume t = v ∧
+          Affine.Simplex.volume u = v ∧
+            ¬Congruent t.points u.points ∧
+              ∀ (w : Atlas.Solid),
+                Atlas.Five.Fits s i j w →
+                  Affine.Simplex.volume w = v → Congruent w.points t.points ∨ Congruent w.points u.points
+def Atlas.Edges.turn : Atlas.Edges → Atlas.Edges :=
+fun e => { x := e.x, y := e.y, a := e.semi - e.a, b := e.semi - e.b, c := e.semi - e.c, d := e.semi - e.d }
+def Atlas.dihedral.{u_1, u_2} : {V : Type u_1} →
+  {P : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [InnerProductSpace ℝ V] → [inst_2 : MetricSpace P] → [NormedAddTorsor V P] → P → P → P → P → ℝ :=
+fun {V} {P} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] a b c d =>
+  InnerProductGeometry.angle (Atlas.ray (b -ᵥ a) (c -ᵥ a)) (Atlas.ray (b -ᵥ a) (d -ᵥ a))
+def Atlas.Blue.poly : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b c d U =>
+  have f := 4 * b - a ^ 2;
+  27 * U ^ 4 + U ^ 3 * (f * a + 8 * (4 * a * b - 27 * c)) -
+        U ^ 2 * (f ^ 2 * b + 12 * f * (3 * a * c - 28 * d) - 48 * (9 * c ^ 2 - 16 * b * d)) +
+      U * (f ^ 3 * c + 40 * f ^ 2 * a * d - 576 * f * c * d + 1536 * a * d ^ 2) -
+    d * (f ^ 2 - 64 * d) ^ 2
+def Atlas.Blue.heronQuartic : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun W X Y Z U =>
+  have w := W ^ 2;
+  have x := X ^ 2;
+  have y := Y ^ 2;
+  have z := Z ^ 2;
+  Atlas.Blue.poly (w + x + y + z) (w * x + w * y + w * z + x * y + x * z + y * z)
+    (w * x * y + w * x * z + w * y * z + x * y * z) (w * x * y * z) U
+def Atlas.Blue.OrthogonalPairs.{u_1, u_2} : {V : Type u_1} →
+  {P : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℝ V] →
+        [inst_2 : MetricSpace P] → [inst_3 : NormedAddTorsor V P] → Affine.Simplex ℝ P 3 → Prop :=
+fun {V} {P} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] s =>
+  inner ℝ (s.points 1 -ᵥ s.points 0) (s.points 3 -ᵥ s.points 2) = 0 ∧
+    inner ℝ (s.points 2 -ᵥ s.points 0) (s.points 3 -ᵥ s.points 1) = 0 ∧
+      inner ℝ (s.points 3 -ᵥ s.points 0) (s.points 2 -ᵥ s.points 1) = 0

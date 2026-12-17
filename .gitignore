@@ -1,0 +1,13 @@
+.lake/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.out
+*.synctex.gz
+docs/edge-atlas.log
+docs/edge-atlas.pdf
+*.export
+*.zip
+.env
+.env.*

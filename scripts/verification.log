@@ -1,0 +1,91 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+Pinned Mathlib 7bcc5e95ffc0d80d94adc6f17715f224d59d209b
+Build completed successfully (6478 jobs).
+Mathlib HEAD and tracked files match the pin
+Source scan passed
+Checked 471 declarations including 341 theorems across 24 modules
+Axioms used: [Quot.sound, Classical.choice, propext]
+'Atlas.Blue.maximum_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Blue.unique_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Blue.full_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Blue.positive_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Blue.root_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Blue.repeated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Blue.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Five.five_areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Examples.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.klain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.six_areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.regge_with_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched 37 theorem statements and 13 definitions
+Replaying project modules one at a time
+replaying Atlas.Attainment
+replaying Atlas.Boundary
+replaying Atlas.Collision
+replaying Atlas.ComplexRoots
+replaying Atlas.Directions
+replaying Atlas.Examples
+replaying Atlas.Five
+replaying Atlas.Form
+replaying Atlas.Geometry
+replaying Atlas.Hinges
+replaying Atlas.Klain
+replaying Atlas.Maximum
+replaying Atlas.Multiplicity
+replaying Atlas.Orthocentric
+replaying Atlas.Pencil
+replaying Atlas.Quartic
+replaying Atlas.Realization
+replaying Atlas.Reconstruction
+replaying Atlas.Regge
+replaying Atlas.Rigidity
+replaying Atlas.Root
+replaying Atlas.Signature
+replaying Atlas.Volume
+replaying Atlas.Yetter
+nanoda independent type check of 37 targets with dependencies
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 52362 declarations with no errors
+Rejected Hole probe
+Rejected ExtraAxiom probe
+Rejected Native probe
+Rejected statement swap
+ddec4374c0a54f042eaba2b432e64afdab06c0b1b40d5217bb57173570e59544  Atlas.lean
+df6e89118a337d09c7d03848425fff529146166c5a61b1ceae194c2424e14a14  Atlas/Attainment.lean
+2e898e83320bb4b5f538cfbb7086e3bbc8c9566a5f7995e16ec1ed3808849f7c  Atlas/Boundary.lean
+87ccf5824cea8f74503994e55571dcb64283f3917f7738581c9e31ba991f8261  Atlas/Collision.lean
+62d4aac20c5032501fd85ecfb1a78798bf6ee212d2e6fb832f30b0db9c6bc9ff  Atlas/ComplexRoots.lean
+51d02b57f0bfacb6f5b3a62ea2d45dcd1a3ad5843a93a3e78f1ee80ec99ffba5  Atlas/Directions.lean
+4dcb2533673055bc969bf94066f1589a9067aa2e166282f1fe9e04c8fb1be8ee  Atlas/Examples.lean
+65764e1ab94f9494aceb669f5cdeb26f4980dd331c4b16438017ab125a53aae7  Atlas/Five.lean
+95df041f0f13ed74b44c86a7d746914af513bd8cae7472307e56e80646fdd0b8  Atlas/Form.lean
+dc4215827d67ca32377c1505c23c05a1302fa31c0d05e8ac8a00ea1316b3aa55  Atlas/Geometry.lean
+d1303cd53e2d6bd44a4048f4179f365cdcd7d80f17a550df9bcc7058b9823e6c  Atlas/Hinges.lean
+43397e61c477f24483f39bd5ac46bf8a96207316b1bdf62bfed87488acfcd43b  Atlas/Klain.lean
+065a7ef8ea694dcfc250df5f756582e02de2ccc97c948d3d081cf070d957de13  Atlas/Maximum.lean
+4a53af3deff19c49f53b8e89073928fb9439d8ff3c11371922549b27d6430a7b  Atlas/Multiplicity.lean
+3e6cb6f7b1c05c6ea8284c155f9660cf03318adc607721c28cc5cbc85582a9b0  Atlas/Orthocentric.lean
+c19714e639ceb6f0f3c108140fdaf1725015b2def42a44fe53e25d140ac12c15  Atlas/Pencil.lean
+9f7299cd1ed2659f11eabe36a1b8986a8ce39a179a83573d89a64aeeec0ab0bd  Atlas/Quartic.lean
+1cfbf26cb1a4b5eb28c56e69b778d663e2da4ae6f325a85cb36fb06035b9ee77  Atlas/Realization.lean
+5b86890bf0b20ad8e4254ecde6298a4c0b4a77ae9b7906cf5d692b8e0ebb4bdb  Atlas/Reconstruction.lean
+9a912e4fc14fa2d776c9074bd35079a6daf61ac47043b867d65e04bb63f17f6d  Atlas/Regge.lean
+ea3092d1abc79eb83370e59a6bbd9298dea1fba0c4cf1a687cb8b15aed2f71ac  Atlas/Rigidity.lean
+28990da79d95785dcf5ae70166c467dd98ecd2d2e970350488b57758b588180a  Atlas/Root.lean
+a429a77f581c42ea7b1ea9b28e412897d1b72f98d4048e4d893f34052fda28a9  Atlas/Signature.lean
+f1ef961be83c9b094fe3ef84e371814c865034246a9e35a4d2de359b8590c6ca  Atlas/Volume.lean
+52ab1abb32af631ec8ef4b5fa37b4244e1a26cda0ad194713790c25cf4ef2e12  Atlas/Yetter.lean
+11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3  lean-toolchain
+a02086ed4bb2a5426d781f8d15f18168b4efec55541ee16d609d33609287fe61  lakefile.toml
+6795609e8e81550f86ba3f5184a3c7cbda571ff0c88ac84288ba9fbb54f830b6  lake-manifest.json
+7c1ded64ea76710623b206db9022dd97b325d2f5b3c2300737246c1063311cb1  scripts/Audit.lean
+38066846033d50d8b9b5cc00997a5489fe7f731878c686cf6d88edd8f1c387ca  scripts/Statements.lean
+bb9f8bfa750141f54a65d82b2a3e43a560e968038625a321efde73d102d53ac9  scripts/targets.txt
+2d068e4bb48592cafe409985359c892bfae16e2303b2345350bb1cc331e94ae1  scripts/statements.expected
+88eccd6f254c7034425f6e09b464ef8df34fa697ad3afcba77e2f204bc641f6f  scripts/verify.sh
+All checks passed
